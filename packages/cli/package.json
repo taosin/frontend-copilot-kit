@@ -7,10 +7,35 @@
     "frontend-copilot": "./dist/index.js"
   },
   "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
+  "keywords": [
+    "frontend",
+    "component",
+    "generator",
+    "cli",
+    "react",
+    "vue",
+    "svelte",
+    "test",
+    "ai",
+    "copilot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/frontend-copilot-kit.git",
+    "directory": "packages/cli"
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm build"
   },
   "dependencies": {
     "@frontend-copilot-kit/shared": "workspace:*",
@@ -22,5 +47,8 @@
     "@types/inquirer": "^9.0.7",
     "@types/node": "^20.10.0",
     "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
