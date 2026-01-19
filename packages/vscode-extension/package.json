@@ -1,0 +1,79 @@
+{
+  "name": "@frontend-copilot-kit/vscode-extension",
+  "version": "0.1.0",
+  "description": "VS Code extension for frontend-copilot-kit",
+  "displayName": "Frontend Copilot Kit",
+  "publisher": "frontend-copilot-kit",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:frontend-copilot-kit.generateComponent",
+    "onCommand:frontend-copilot-kit.generateTest",
+    "onCommand:frontend-copilot-kit.refactorCode",
+    "onCommand:frontend-copilot-kit.generateDocs"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "frontend-copilot-kit.generateComponent",
+        "title": "生成组件",
+        "category": "Frontend Copilot"
+      },
+      {
+        "command": "frontend-copilot-kit.generateTest",
+        "title": "生成测试",
+        "category": "Frontend Copilot"
+      },
+      {
+        "command": "frontend-copilot-kit.refactorCode",
+        "title": "重构代码",
+        "category": "Frontend Copilot"
+      },
+      {
+        "command": "frontend-copilot-kit.generateDocs",
+        "title": "生成文档",
+        "category": "Frontend Copilot"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "frontend-copilot-kit.generateComponent",
+          "when": "explorerResourceIsFolder"
+        },
+        {
+          "command": "frontend-copilot-kit.generateTest",
+          "when": "explorerResourceIsFile"
+        },
+        {
+          "command": "frontend-copilot-kit.refactorCode",
+          "when": "explorerResourceIsFile"
+        },
+        {
+          "command": "frontend-copilot-kit.generateDocs",
+          "when": "explorerResourceIsFile"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -watch",
+    "package": "vsce package",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@frontend-copilot-kit/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.3",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

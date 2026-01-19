@@ -1,0 +1,26 @@
+{
+  "name": "@frontend-copilot-kit/cli",
+  "version": "0.1.0",
+  "description": "CLI tool for frontend-copilot-kit",
+  "type": "module",
+  "bin": {
+    "fcopilot": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@frontend-copilot-kit/shared": "workspace:*",
+    "commander": "^11.1.0",
+    "chalk": "^5.3.0",
+    "inquirer": "^9.2.12"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}
