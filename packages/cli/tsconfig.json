@@ -4,7 +4,9 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "module": "ESNext",
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "lib": ["ES2022"]
   },
   "include": ["src/**/*"]
 }

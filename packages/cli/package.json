@@ -1,10 +1,10 @@
 {
-  "name": "@frontend-copilot-kit/cli",
+  "name": "frontend-copilot",
   "version": "0.1.0",
-  "description": "CLI tool for frontend-copilot-kit",
+  "description": "AI-powered frontend development toolkit - Generate components and tests with natural language",
   "type": "module",
   "bin": {
-    "fcopilot": "./dist/index.js"
+    "frontend-copilot": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "scripts": {

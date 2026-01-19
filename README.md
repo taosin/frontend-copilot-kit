@@ -1,13 +1,73 @@
 # Frontend Copilot Kit
 
-🚀 AI 驱动的前端开发工具集，帮助开发者快速生成组件、测试、文档和重构代码。
+🚀 AI 驱动的前端开发工具集 - MVP 版本
 
-## ✨ 核心特性
+## ✨ MVP 版本特性
 
-- 🎨 **组件生成器** - 快速生成符合最佳实践的前端组件
-- 🧪 **测试生成器** - 自动生成测试文件
-- 🔧 **代码重构** - 智能代码重构工具
-- 📚 **文档生成** - 自动生成代码文档
+- 🎨 **自然语言组件生成** - 使用自然语言描述即可生成组件
+- 🧪 **智能测试生成** - 自动为组件生成测试文件
+- 🔧 **零配置** - 无需 API key，使用模板匹配技术
+- 📦 **支持 npx** - 无需安装，直接使用
+
+## 🚀 快速开始
+
+### 组件生成器
+
+使用自然语言描述生成组件：
+
+```bash
+npx frontend-copilot component "用户登录表单"
+```
+
+支持的命令格式：
+
+```bash
+# 基本用法
+npx frontend-copilot component "用户登录表单"
+
+# 指定框架
+npx frontend-copilot component "用户登录表单" --type vue
+
+# 指定样式方案
+npx frontend-copilot component "按钮" --style tailwind
+
+# 包含测试文件
+npx frontend-copilot component "卡片" --with-tests
+```
+
+### 测试生成器
+
+为现有组件生成测试文件：
+
+```bash
+npx frontend-copilot test ./src/components/LoginForm.vue
+```
+
+支持的文件类型：
+- React (`.tsx`, `.jsx`)
+- Vue 3 (`.vue`)
+- Svelte (`.svelte`)
+
+## 📋 支持的组件类型
+
+当前 MVP 版本支持以下组件模板：
+
+- ✅ **登录表单** - "用户登录表单"、"登录表单"、"login form"
+- ✅ **按钮** - "按钮"、"button"、"btn"
+- ✅ **卡片** - "卡片"、"card"
+- ✅ **输入框** - "输入框"、"input"、"文本框"
+
+## 🎯 支持的框架
+
+- ✅ React
+- ✅ Vue 3
+- ✅ Svelte
+
+## 🎨 支持的样式方案
+
+- ✅ CSS
+- ✅ SCSS
+- ✅ Tailwind CSS
 
 ## 📦 项目结构
 
@@ -17,8 +77,7 @@ frontend-copilot-kit/
 │   ├── cli/                    # 核心命令行工具
 │   │   ├── component-generator # 组件生成器
 │   │   ├── test-generator     # 测试生成器
-│   │   ├── code-refactor      # 代码重构助手
-│   │   └── docs-generator     # 文档生成器
+│   │   └── utils/             # 工具函数和模板
 │   ├── vscode-extension/      # VS Code扩展
 │   ├── web-interface/         # 在线版本
 │   └── shared/                # 共享逻辑
@@ -27,103 +86,58 @@ frontend-copilot-kit/
 └── docs/                       # 完整文档
 ```
 
-## 🚀 快速开始
+## 💡 使用示例
 
-### 安装
-
-```bash
-# 使用 pnpm
-pnpm add -g @frontend-copilot-kit/cli
-
-# 使用 npm
-npm install -g @frontend-copilot-kit/cli
-
-# 使用 yarn
-yarn global add @frontend-copilot-kit/cli
-```
-
-### 使用 CLI
+### 示例 1: 生成 React 登录表单
 
 ```bash
-# 生成 React 组件
-fcopilot component -n Button -t react -s tailwind --with-tests
-
-# 生成测试文件
-fcopilot test -t src/components/Button.tsx -f jest
-
-# 生成文档
-fcopilot docs -t src/components/Button.tsx -f markdown
-
-# 代码重构
-fcopilot refactor -t src/components/Button.tsx -o rename
+npx frontend-copilot component "用户登录表单" --type react --style tailwind
 ```
 
-### VS Code 扩展
+生成的文件：
+```
+src/components/LoginForm/
+├── LoginForm.tsx
+└── index.ts
+```
 
-1. 在 VS Code 扩展市场搜索 "Frontend Copilot Kit"
-2. 安装扩展
-3. 右键点击文件夹或文件，选择相应的命令
-
-### Web 界面
+### 示例 2: 生成 Vue 3 按钮组件
 
 ```bash
-cd packages/web-interface
-pnpm install
-pnpm dev
+npx frontend-copilot component "按钮" --type vue --with-tests
 ```
 
-访问 `http://localhost:3000` 使用在线工具。
+### 示例 3: 为 Vue 组件生成测试
 
-## 📖 文档
+```bash
+npx frontend-copilot test ./src/components/LoginForm.vue
+```
 
-详细文档请查看 [docs/](./docs/) 目录：
+生成的测试文件：
+```
+src/components/LoginForm.test.ts
+```
 
-- [安装指南](./docs/getting-started/installation.md)
-- [快速开始](./docs/getting-started/quick-start.md)
-- [组件生成器](./docs/features/component-generator.md)
+## 🔧 技术实现
 
-## 🎯 支持的功能
+MVP 版本使用**模板匹配**技术，无需 AI API：
 
-### 框架支持
+1. **自然语言解析** - 从描述中提取关键词
+2. **模板匹配** - 根据关键词匹配预定义模板
+3. **代码生成** - 使用模板生成对应框架的代码
 
-- ✅ React
-- ✅ Vue
-- ✅ Svelte
-- ✅ Angular
+## 📝 开发计划
 
-### 样式方案
-
-- ✅ CSS
-- ✅ SCSS
-- ✅ Styled Components
-- ✅ Tailwind CSS
-
-### 测试框架
-
-- ✅ Jest
-- ✅ Vitest
-- ✅ Mocha
-
-### 文档格式
-
-- ✅ Markdown
-- ✅ JSDoc
-- ✅ TSDoc
-
-## 📝 示例
-
-查看 [examples/](./examples/) 目录获取更多示例。
+- [ ] 支持更多组件类型
+- [ ] 集成开源 AI 模型（Ollama）
+- [ ] 支持自定义模板
+- [ ] 代码重构功能
+- [ ] 文档生成功能
 
 ## 🤝 贡献
 
-欢迎贡献代码！请查看 [贡献指南](./docs/contributing.md)。
+欢迎贡献代码和提出建议！
 
 ## 📄 许可证
 
 MIT License
-
-## 🔗 相关链接
-
-- [GitHub](https://github.com/your-org/frontend-copilot-kit)
-- [文档](https://your-docs-site.com)
-- [问题反馈](https://github.com/your-org/frontend-copilot-kit/issues)

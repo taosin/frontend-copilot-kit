@@ -10,32 +10,36 @@ import { docsGenerator } from './commands/docs-generator.js';
 const program = new Command();
 
 program
-  .name('fcopilot')
+  .name('frontend-copilot')
   .description('AI-powered frontend development toolkit')
   .version('0.1.0');
 
-// 组件生成器命令
+// 组件生成器命令 - 支持自然语言描述
 program
   .command('component')
   .alias('c')
-  .description('生成前端组件')
-  .option('-n, --name <name>', '组件名称')
-  .option('-t, --type <type>', '框架类型 (react|vue|svelte|angular)', 'react')
-  .option('-s, --style <style>', '样式方案 (css|scss|styled-components|tailwind)', 'css')
+  .description('生成前端组件（支持自然语言描述）')
+  .argument('[description]', '组件描述，例如："用户登录表单"')
+  .option('-n, --name <name>', '组件名称（如果提供描述，会自动提取）')
+  .option('-t, --type <type>', '框架类型 (react|vue|svelte)', 'react')
+  .option('-s, --style <style>', '样式方案 (css|scss|tailwind)', 'css')
   .option('--with-tests', '包含测试文件')
-  .option('--with-storybook', '包含 Storybook 配置')
   .option('-o, --output <dir>', '输出目录', './src/components')
-  .action(componentGenerator);
+  .action(async (description, options) => {
+    await componentGenerator({ description, ...options });
+  });
 
-// 测试生成器命令
+// 测试生成器命令 - 支持直接传入文件路径
 program
   .command('test')
   .alias('t')
   .description('生成测试文件')
-  .option('-t, --target <file>', '目标文件路径')
-  .option('-f, --framework <framework>', '测试框架 (jest|vitest|mocha)', 'jest')
+  .argument('[target]', '目标文件路径，例如: ./src/components/LoginForm.vue')
+  .option('-f, --framework <framework>', '测试框架 (jest|vitest|mocha)', 'vitest')
   .option('--type <type>', '测试类型 (unit|integration|e2e)', 'unit')
-  .action(testGenerator);
+  .action(async (target, options) => {
+    await testGenerator({ target, ...options });
+  });
 
 // 代码重构命令
 program
